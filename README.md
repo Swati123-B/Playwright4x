@@ -23,19 +23,19 @@ LearningPlaywright4x/
 │   │   ├── 08_BCP_Example.spec.ts
 │   │   └── 09_TC_TTA_Cart_FullHD_iPhone.spec.ts
 │   └── 05_Locator_Commands/
-│       └── 10_TC_Navigation.spec.ts
+│       ├── 10_TC_Navigation.spec.ts
+│       └── 11_Project_VWO.spec.ts
+├── docs/images/                      # Illustrations used in this guide
 ├── AGENTS.md                         # Codex test template shortcuts
 ├── playwright.config.ts              # Chromium test runner configuration
 ├── .github/workflows/playwright.yml   # Tests on push / pull request
 └── package.json
-Core Concept: Browser -> Context -> Page
-Browser            (one launched Chromium / Firefox / WebKit process)
- └── BrowserContext  (an isolated, incognito-like session: own cookies, storage, cache)
-      └── Page         (a single tab inside that context)
-Browser: expensive to start, so launch once and reuse.
-BrowserContext: cheap and fully isolated. Use one per user or per test.
-Page: the tab you drive (goto, click, fill, ...).
-When you use @playwright/test, the runner shares a browser within each worker and gives each test a fresh context and page through fixtures. In library mode (plain playwright) you create and close all three yourself.
+How browsers, contexts, and pages fit together
+One Chromium browser contains an admin context and a viewer context, each with its own page and cookie jar.
+
+Lesson 02 launches Chromium once and opens the same login URL twice. Each call to browser.newContext() creates an isolated session. If the admin signs in, their login cookie stays in the admin context. A second tab opened with adminContext.newPage() shares that session, while the viewer’s tab keeps its own. See the two-user example.
+
+With @playwright/test, each worker reuses a browser. Each test that requests the page fixture gets a fresh context and a tab to drive with actions such as goto() and click(). In library mode, your script manages that lifecycle.
 
 Examples
 01. First test with the Playwright Test runner
@@ -134,7 +134,9 @@ npx playwright test tests/01_Playwright_Basic/04_tta-verify.spec.ts
 05. Generate a cart login test
 File: 05_TTA_Cart_Codegen.spec.ts
 
-The recorded flow opens the TTA cart, fills the username and password fields, submits the login form, and checks the error message for invalid credentials. It demonstrates locator(), click(), fill(), and toContainText().
+Codegen records a login attempt. On replay, the test checks the invalid-credentials message.
+
+Codegen turns your interactions with the cart into Playwright actions. In this test, fill() enters the credentials and click() submits the form. The green check shows why a rejected login can pass the test. The toContainText() assertion retries until the error element contains the expected message or the assertion times out.
 
 npx playwright codegen https://app.thetestingacademy.com/playwright/ttacart/
 npx playwright test tests/03_Playwright_Codegen/05_TTA_Cart_Codegen.spec.ts
@@ -150,7 +152,11 @@ npx playwright test tests/02_Test_Annotations/
 08-09. Browser, context, and page settings
 Files: 08_BCP_Example.spec.ts and 09_TC_TTA_Cart_FullHD_iPhone.spec.ts.
 
-The first file defines a manual browser/context/page lifecycle function; it does not call the function or register a test. The second contains runnable tests that create contexts with a Full HD viewport, French locale, Paris timezone and geolocation, or a mobile viewport with touch support and a custom user agent. Each test closes its manually created context.
+The same login form in a 1920 × 1080 desktop viewport and a 375 × 667 mobile viewport.
+
+The two tests in lesson 09 both call page.goto() with the VWO login URL. The desktop test sets a 1920 × 1080 viewport, French locale, and Paris timezone and geolocation. The mobile test sets a 375 × 667 viewport, enables touch, and supplies an iPhone user agent. Both run in Chromium and set these options on browser.newContext() before opening the page.
+
+Lesson 08 shows the manual setup and cleanup in a standalone function. Lesson 09 registers the runnable tests and closes each context after navigation.
 
 npx playwright test tests/04_BCP_Browser_BrowserContext_Page/09_TC_TTA_Cart_FullHD_iPhone.spec.ts
 10. Navigation options
@@ -174,7 +180,7 @@ test('verify the page loaded', async ({ page }) => {
 The destination is the file you specify, then the active test file if available. Otherwise, Codex creates tests/verify-the-page-loaded.spec.ts, deriving the filename from your title. Without a title, the test defaults to Verify the page loaded. Existing tests are preserved, and the test body stays empty for you to fill in. These are Codex chat commands.
 
 Test Runner vs Library Mode
-@playwright/test (01, 04-07, 09-10)	playwright library (02, 03, 08)
+@playwright/test (01, 04-07, 09-11)	playwright library (02, 03, 08)
 File naming	*.spec.ts	any .ts
 Browser / context / page	created for you (fixtures)	you create and close them
 Assertions	built-in expect with auto-retry	none, add your own
