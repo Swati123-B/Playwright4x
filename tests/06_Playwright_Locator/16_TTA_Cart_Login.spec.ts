@@ -12,7 +12,7 @@ test('TTA Cart locked_out_user', async ({ page }) => {
 
   await page.getByRole("button", { name: "Login" }).click();
   
-  let errorMessage = page.getByRole("alert", ).textContent();
+  let errorMessage = await page.getByRole("alert", ).textContent();
   console.log(errorMessage);
 
 expect(errorMessage).toEqual("Epic sadface: Username and password do not match any user in this service");
