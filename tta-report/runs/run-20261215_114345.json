@@ -1,0 +1,6 @@
+{
+  "runId": "20261215_114345",
+  "tests": {
+    "chromium › 08_Custom_Report\\17_TTACart_CustomReport.spec.ts › TTA Cart locked_out_user": "passed"
+  }
+}
