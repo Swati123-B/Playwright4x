@@ -1,0 +1,8 @@
+{
+  "runId": "20261217_153112",
+  "tests": {
+    "chromium › Task_14_Dec\\03_WT_Checkbox.spec.ts › Verify the TestCase": "passed",
+    "webkit › Task_14_Dec\\03_WT_Checkbox.spec.ts › Verify the TestCase": "passed",
+    "firefox › Task_14_Dec\\03_WT_Checkbox.spec.ts › Verify the TestCase": "passed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "runId": "20261217_152041",
+  "tests": {
+    "firefox › Task_14_Dec\\01_WT_Filter.spec.ts › Verify the Webtable Example 1": "failed",
+    "chromium › Task_14_Dec\\01_WT_Filter.spec.ts › Verify the Webtable Example 1": "failed",
+    "webkit › Task_14_Dec\\01_WT_Filter.spec.ts › Verify the Webtable Example 1": "failed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "runId": "20261217_152843",
+  "tests": {
+    "chromium › Task_14_Dec\\02_WT_Name.spec.ts › Validate name Kabir Khan and check the checkbox": "passed",
+    "webkit › Task_14_Dec\\02_WT_Name.spec.ts › Validate name Kabir Khan and check the checkbox": "passed",
+    "firefox › Task_14_Dec\\02_WT_Name.spec.ts › Validate name Kabir Khan and check the checkbox": "passed"
+  }
+}

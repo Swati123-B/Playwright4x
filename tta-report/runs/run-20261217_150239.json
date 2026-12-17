@@ -1,0 +1,8 @@
+{
+  "runId": "20261217_150239",
+  "tests": {
+    "chromium › 10_Webtables\\21_WT.spec.ts › Verify the Webtable Example 1": "passed",
+    "webkit › 10_Webtables\\21_WT.spec.ts › Verify the Webtable Example 1": "passed",
+    "firefox › 10_Webtables\\21_WT.spec.ts › Verify the Webtable Example 1": "passed"
+  }
+}
