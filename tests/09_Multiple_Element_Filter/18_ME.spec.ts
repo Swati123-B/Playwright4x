@@ -23,6 +23,4 @@ test('Basic verify how to handle multiple elements ', async ({ page }) => {
         console.log( await link.getAttribute('href'));
     }
 
-
-
 });

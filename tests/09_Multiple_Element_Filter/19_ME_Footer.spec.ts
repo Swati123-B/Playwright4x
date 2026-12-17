@@ -7,8 +7,6 @@ test('Basic verify how to handle multiple elements ', async ({ page }) => {
     const footerLinks:Locator[] = await page.locator('footer a').all();
     console.log(footerLinks.length); 
 
-
-    
     
     for(const link of footerLinks){
         console.log(link.getAttribute("href"));

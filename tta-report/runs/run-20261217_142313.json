@@ -1,0 +1,8 @@
+{
+  "runId": "20261217_142313",
+  "tests": {
+    "webkit › 09_Multiple_Element_Filter\\18_ME.spec.ts › Basic verify how to handle multiple elements ": "passed",
+    "chromium › 09_Multiple_Element_Filter\\18_ME.spec.ts › Basic verify how to handle multiple elements ": "passed",
+    "firefox › 09_Multiple_Element_Filter\\18_ME.spec.ts › Basic verify how to handle multiple elements ": "passed"
+  }
+}
