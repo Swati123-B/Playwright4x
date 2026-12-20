@@ -1,0 +1,8 @@
+{
+  "runId": "20261220_144519",
+  "tests": {
+    "webkit › 10_Webtables\\24_WT_Checkbox.spec.ts › Verify the Webtable": "timedOut",
+    "chromium › 10_Webtables\\24_WT_Checkbox.spec.ts › Verify the Webtable": "timedOut",
+    "firefox › 10_Webtables\\24_WT_Checkbox.spec.ts › Verify the Webtable": "timedOut"
+  }
+}

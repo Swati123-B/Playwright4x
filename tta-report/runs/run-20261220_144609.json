@@ -1,0 +1,8 @@
+{
+  "runId": "20261220_144609",
+  "tests": {
+    "webkit › 10_Webtables\\24_WT_Checkbox.spec.ts › Verify the Webtable": "passed",
+    "chromium › 10_Webtables\\24_WT_Checkbox.spec.ts › Verify the Webtable": "passed",
+    "firefox › 10_Webtables\\24_WT_Checkbox.spec.ts › Verify the Webtable": "passed"
+  }
+}
