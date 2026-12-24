@@ -13,7 +13,7 @@ test('Verify Advance Custom DropDowns', async ({ page }) => {
     await frame3.locator('#glaf').fill('Playwright');
     const headerText = await frame1.locator('h3').innerText();
     console.log(headerText);
-    await page.waitForTimeout(5000);
+    await page.waitForTimeout(6000);
 
 
 });
