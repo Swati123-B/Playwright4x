@@ -1,0 +1,6 @@
+{
+  "runId": "20261225_160833",
+  "tests": {
+    "chromium › 13_JS_Alert\\33_Simple_AlertJS.Alerts.spec.ts › Handle JS Alert": "passed"
+  }
+}
