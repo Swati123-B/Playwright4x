@@ -1,0 +1,6 @@
+{
+  "runId": "20261226_143030",
+  "tests": {
+    "chromium › 13_JS_Alert\\35_Prompt.AlertJS.spec.ts › Handle JS Prompt": "passed"
+  }
+}
